@@ -1,0 +1,219 @@
+@baseUrl = http://localhost:8080
+
+### Categories: Get all (includes productCount & totalStockValue)
+GET {{baseUrl}}/api/categories
+
+### Categories: Get by id
+GET {{baseUrl}}/api/categories/1
+
+### Categories: Get products in category
+GET {{baseUrl}}/api/categories/1/products
+
+### Categories: Create (201)
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "Monitors"
+}
+
+### Categories: Update (200)
+PUT {{baseUrl}}/api/categories/3
+Content-Type: application/json
+
+{
+  "name": "Gaming Monitors"
+}
+
+### Categories: Delete (204)
+DELETE {{baseUrl}}/api/categories/3
+
+### Suppliers: Get all
+GET {{baseUrl}}/api/suppliers
+
+### Suppliers: Get by id
+GET {{baseUrl}}/api/suppliers/1
+
+### Suppliers: Get products by supplier
+GET {{baseUrl}}/api/suppliers/1/products
+
+### Suppliers: Create (201)
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+
+{
+  "name": "Tech Hub",
+  "phone": "01012345678",
+  "city": "Giza"
+}
+
+### Suppliers: Update (200)
+PUT {{baseUrl}}/api/suppliers/3
+Content-Type: application/json
+
+{
+  "name": "Tech Hub Egypt",
+  "phone": "01099999999",
+  "city": "Cairo"
+}
+
+### Suppliers: Delete (204)
+DELETE {{baseUrl}}/api/suppliers/3
+
+### Products: Get all
+GET {{baseUrl}}/api/products
+
+### Products: Get by id
+GET {{baseUrl}}/api/products/1
+
+### Products: Create (201)
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Logitech MX Master 3S",
+  "price": 4000,
+  "stock": 10,
+  "categoryId": 2,
+  "supplierId": 2
+}
+
+### Products: Update (200 - within 50% price change)
+PUT {{baseUrl}}/api/products/3
+Content-Type: application/json
+
+{
+  "name": "Logitech MX Master 3S",
+  "price": 5000,
+  "stock": 10,
+  "categoryId": 2,
+  "supplierId": 2
+}
+
+### Products: Sell (200)
+POST {{baseUrl}}/api/products/3/sell
+Content-Type: application/json
+
+{
+  "quantity": 3
+}
+
+### Products: Restock (200)
+POST {{baseUrl}}/api/products/3/restock
+Content-Type: application/json
+
+{
+  "quantity": 5
+}
+
+### Products: Delete (204)
+DELETE {{baseUrl}}/api/products/3
+
+### --- ERROR CASES ---
+
+### 400: Category blank name
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{
+  "name": ""
+}
+
+### 400: Supplier missing name & city
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+
+{
+  "name": "",
+  "city": ""
+}
+
+### 400: Product invalid price & stock
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "",
+  "price": 0,
+  "stock": -1,
+  "categoryId": null,
+  "supplierId": null
+}
+
+### 400: Quantity out of range (1..1000)
+POST {{baseUrl}}/api/products/1/sell
+Content-Type: application/json
+
+{
+  "quantity": 1001
+}
+
+### 404: Category / Supplier / Product not found
+GET {{baseUrl}}/api/categories/999
+
+### 404: Unknown categoryId on product create
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "price": 500,
+  "stock": 10,
+  "categoryId": 999,
+  "supplierId": 1
+}
+
+### 409: Duplicate category name
+POST {{baseUrl}}/api/categories
+Content-Type: application/json
+
+{
+  "name": "laptops"
+}
+
+### 409: Duplicate supplier name
+POST {{baseUrl}}/api/suppliers
+Content-Type: application/json
+
+{
+  "name": "delta computers",
+  "city": "Cairo"
+}
+
+### 409: Duplicate product name
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "lenovo ideapad 5",
+  "price": 30000,
+  "stock": 5,
+  "categoryId": 1,
+  "supplierId": 1
+}
+
+### 409: Sell more than stock
+POST {{baseUrl}}/api/products/1/sell
+Content-Type: application/json
+
+{
+  "quantity": 500
+}
+
+### 409: Price change > 50%
+PUT {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "name": "Lenovo IdeaPad 5",
+  "price": 60000,
+  "stock": 6,
+  "categoryId": 1,
+  "supplierId": 1
+}
+
+### 409: Delete category referenced by products
+DELETE {{baseUrl}}/api/categories/1
+
+### 409: Delete supplier referenced by products
+DELETE {{baseUrl}}/api/suppliers/1

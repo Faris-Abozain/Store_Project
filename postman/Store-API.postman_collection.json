@@ -1,0 +1,993 @@
+{
+	"info": {
+		"_postman_id": "a7f3c9d1-4b2e-4f8a-9c31-10storeapi2026",
+		"name": "Store API (10-store)",
+		"description": "Complete Postman collection for the Store Spring Boot project covering all CRUD endpoints, sell/restock operations, computed category statistics, and every 400/404/409 error case.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. Categories",
+			"item": [
+				{
+					"name": "GET All Categories",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));",
+									"pm.test('Includes computed fields', () => {",
+									"    const data = pm.response.json();",
+									"    pm.expect(data).to.be.an('array').that.is.not.empty;",
+									"    pm.expect(data[0]).to.have.property('productCount');",
+									"    pm.expect(data[0]).to.have.property('totalStockValue');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/categories"
+					}
+				},
+				{
+					"name": "GET Category By ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));",
+									"pm.test('Has productCount and totalStockValue', () => {",
+									"    const body = pm.response.json();",
+									"    pm.expect(body).to.have.property('productCount');",
+									"    pm.expect(body).to.have.property('totalStockValue');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/categories/1"
+					}
+				},
+				{
+					"name": "GET Category Products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/categories/1/products"
+					}
+				},
+				{
+					"name": "POST Create Category",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 201', () => pm.response.to.have.status(201));",
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('createdCategoryId', pm.response.json().id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Monitors\"\n}"
+						},
+						"url": "{{baseUrl}}/api/categories"
+					}
+				},
+				{
+					"name": "PUT Update Category",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Gaming Monitors\"\n}"
+						},
+						"url": "{{baseUrl}}/api/categories/{{createdCategoryId}}"
+					}
+				},
+				{
+					"name": "DELETE Category",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 204', () => pm.response.to.have.status(204));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseUrl}}/api/categories/{{createdCategoryId}}"
+					}
+				}
+			]
+		},
+		{
+			"name": "2. Suppliers",
+			"item": [
+				{
+					"name": "GET All Suppliers",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/suppliers"
+					}
+				},
+				{
+					"name": "GET Supplier By ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/suppliers/1"
+					}
+				},
+				{
+					"name": "GET Supplier Products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/suppliers/1/products"
+					}
+				},
+				{
+					"name": "POST Create Supplier",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 201', () => pm.response.to.have.status(201));",
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('createdSupplierId', pm.response.json().id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Tech Hub\",\n  \"phone\": \"01012345678\",\n  \"city\": \"Giza\"\n}"
+						},
+						"url": "{{baseUrl}}/api/suppliers"
+					}
+				},
+				{
+					"name": "PUT Update Supplier",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Tech Hub Egypt\",\n  \"phone\": \"01099999999\",\n  \"city\": \"Cairo\"\n}"
+						},
+						"url": "{{baseUrl}}/api/suppliers/{{createdSupplierId}}"
+					}
+				},
+				{
+					"name": "DELETE Supplier",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 204', () => pm.response.to.have.status(204));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseUrl}}/api/suppliers/{{createdSupplierId}}"
+					}
+				}
+			]
+		},
+		{
+			"name": "3. Products",
+			"item": [
+				{
+					"name": "GET All Products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/products"
+					}
+				},
+				{
+					"name": "GET Product By ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/products/1"
+					}
+				},
+				{
+					"name": "POST Create Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 201', () => pm.response.to.have.status(201));",
+									"if (pm.response.code === 201) {",
+									"    pm.collectionVariables.set('createdProductId', pm.response.json().id);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Logitech MX Master 3S\",\n  \"price\": 4000,\n  \"stock\": 10,\n  \"categoryId\": 2,\n  \"supplierId\": 2\n}"
+						},
+						"url": "{{baseUrl}}/api/products"
+					}
+				},
+				{
+					"name": "PUT Update Product (Valid Price <= 50% change)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Logitech MX Master 3S\",\n  \"price\": 5000,\n  \"stock\": 10,\n  \"categoryId\": 2,\n  \"supplierId\": 2\n}"
+						},
+						"url": "{{baseUrl}}/api/products/{{createdProductId}}"
+					}
+				},
+				{
+					"name": "POST Sell Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));",
+									"pm.test('Stock decreased to 7', () => pm.expect(pm.response.json().stock).to.eql(7));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantity\": 3\n}"
+						},
+						"url": "{{baseUrl}}/api/products/{{createdProductId}}/sell"
+					}
+				},
+				{
+					"name": "POST Restock Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));",
+									"pm.test('Stock increased to 12', () => pm.expect(pm.response.json().stock).to.eql(12));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantity\": 5\n}"
+						},
+						"url": "{{baseUrl}}/api/products/{{createdProductId}}/restock"
+					}
+				},
+				{
+					"name": "DELETE Product",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 204', () => pm.response.to.have.status(204));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseUrl}}/api/products/{{createdProductId}}"
+					}
+				}
+			]
+		},
+		{
+			"name": "4. Error Cases (400 / 404 / 409)",
+			"item": [
+				{
+					"name": "400 - Validation: Blank Category Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 400', () => pm.response.to.have.status(400));",
+									"pm.test('Returns fields map', () => pm.expect(pm.response.json().fields).to.have.property('name'));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"\"\n}"
+						},
+						"url": "{{baseUrl}}/api/categories"
+					}
+				},
+				{
+					"name": "400 - Validation: Supplier Missing Name & City",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 400', () => pm.response.to.have.status(400));",
+									"pm.test('Returns fields map', () => {",
+									"    const fields = pm.response.json().fields;",
+									"    pm.expect(fields).to.have.property('name');",
+									"    pm.expect(fields).to.have.property('city');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"\",\n  \"phone\": \"0100000000\",\n  \"city\": \"\"\n}"
+						},
+						"url": "{{baseUrl}}/api/suppliers"
+					}
+				},
+				{
+					"name": "400 - Validation: Product Invalid Price & Stock",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 400', () => pm.response.to.have.status(400));",
+									"pm.test('Returns fields map', () => {",
+									"    const fields = pm.response.json().fields;",
+									"    pm.expect(fields).to.have.property('name');",
+									"    pm.expect(fields).to.have.property('price');",
+									"    pm.expect(fields).to.have.property('stock');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"\",\n  \"price\": 0,\n  \"stock\": -5,\n  \"categoryId\": 1,\n  \"supplierId\": 1\n}"
+						},
+						"url": "{{baseUrl}}/api/products"
+					}
+				},
+				{
+					"name": "400 - Validation: Quantity > 1000",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 400', () => pm.response.to.have.status(400));",
+									"pm.test('Returns fields map', () => pm.expect(pm.response.json().fields).to.have.property('quantity'));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantity\": 1001\n}"
+						},
+						"url": "{{baseUrl}}/api/products/1/restock"
+					}
+				},
+				{
+					"name": "400 - Invalid Path ID Type",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 400', () => pm.response.to.have.status(400));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/products/abc"
+					}
+				},
+				{
+					"name": "404 - Category Not Found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 404', () => pm.response.to.have.status(404));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/categories/999"
+					}
+				},
+				{
+					"name": "404 - Supplier Not Found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 404', () => pm.response.to.have.status(404));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/suppliers/999"
+					}
+				},
+				{
+					"name": "404 - Product Not Found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 404', () => pm.response.to.have.status(404));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/products/999"
+					}
+				},
+				{
+					"name": "404 - Create Product With Unknown Category",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 404', () => pm.response.to.have.status(404));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Keyboard\",\n  \"price\": 500,\n  \"stock\": 10,\n  \"categoryId\": 999,\n  \"supplierId\": 1\n}"
+						},
+						"url": "{{baseUrl}}/api/products"
+					}
+				},
+				{
+					"name": "404 - Create Product With Unknown Supplier",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 404', () => pm.response.to.have.status(404));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Keyboard\",\n  \"price\": 500,\n  \"stock\": 10,\n  \"categoryId\": 1,\n  \"supplierId\": 999\n}"
+						},
+						"url": "{{baseUrl}}/api/products"
+					}
+				},
+				{
+					"name": "404 - Category Products Not Found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 404', () => pm.response.to.have.status(404));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/categories/999/products"
+					}
+				},
+				{
+					"name": "404 - Supplier Products Not Found",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 404', () => pm.response.to.have.status(404));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": "{{baseUrl}}/api/suppliers/999/products"
+					}
+				},
+				{
+					"name": "409 - Duplicate Category Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 409', () => pm.response.to.have.status(409));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"laptops\"\n}"
+						},
+						"url": "{{baseUrl}}/api/categories"
+					}
+				},
+				{
+					"name": "409 - Duplicate Supplier Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 409', () => pm.response.to.have.status(409));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"delta computers\",\n  \"phone\": \"0482221111\",\n  \"city\": \"Cairo\"\n}"
+						},
+						"url": "{{baseUrl}}/api/suppliers"
+					}
+				},
+				{
+					"name": "409 - Duplicate Product Name",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 409', () => pm.response.to.have.status(409));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"lenovo ideapad 5\",\n  \"price\": 30000,\n  \"stock\": 5,\n  \"categoryId\": 1,\n  \"supplierId\": 1\n}"
+						},
+						"url": "{{baseUrl}}/api/products"
+					}
+				},
+				{
+					"name": "409 - Sell More Than Available Stock",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 409', () => pm.response.to.have.status(409));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"quantity\": 500\n}"
+						},
+						"url": "{{baseUrl}}/api/products/1/sell"
+					}
+				},
+				{
+					"name": "409 - Price Increase > 50%",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 409', () => pm.response.to.have.status(409));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Lenovo IdeaPad 5\",\n  \"price\": 50000,\n  \"stock\": 6,\n  \"categoryId\": 1,\n  \"supplierId\": 1\n}"
+						},
+						"url": "{{baseUrl}}/api/products/1"
+					}
+				},
+				{
+					"name": "409 - Price Decrease > 50%",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 409', () => pm.response.to.have.status(409));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"name\": \"Lenovo IdeaPad 5\",\n  \"price\": 10000,\n  \"stock\": 6,\n  \"categoryId\": 1,\n  \"supplierId\": 1\n}"
+						},
+						"url": "{{baseUrl}}/api/products/1"
+					}
+				},
+				{
+					"name": "409 - Delete Category Referenced By Products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 409', () => pm.response.to.have.status(409));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseUrl}}/api/categories/1"
+					}
+				},
+				{
+					"name": "409 - Delete Supplier Referenced By Products",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 409', () => pm.response.to.have.status(409));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": "{{baseUrl}}/api/suppliers/1"
+					}
+				}
+			]
+		}
+	]
+}
