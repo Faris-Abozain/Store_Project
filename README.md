@@ -19,6 +19,12 @@ Open the project in IntelliJ IDEA and run `StoreApplication`, or run from termin
 ./mvnw spring-boot:run
 ```
 
+If PostgreSQL is not installed yet and you want to test the API in Postman immediately using H2 in PostgreSQL mode (`ddl-auto=validate` against `schema-local.sql`):
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.arguments=--spring.profiles.active=local
+```
+
 Configuration in `src/main/resources/application.properties`:
 - `spring.datasource.url=jdbc:postgresql://localhost:5432/store`
 - `spring.datasource.username=store`
