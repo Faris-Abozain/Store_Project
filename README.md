@@ -25,6 +25,8 @@ If PostgreSQL is not installed yet and you want to test the API in Postman immed
 ./mvnw spring-boot:run -Dspring-boot.run.arguments=--spring.profiles.active=local
 ```
 
+Or run the packaged JAR in the background using [`start-store-api.bat`](start-store-api.bat) (and stop it with [`stop-store-api.bat`](stop-store-api.bat) when you want to free port `8080` for IntelliJ or PostgreSQL).
+
 Configuration in `src/main/resources/application.properties`:
 - `spring.datasource.url=jdbc:postgresql://localhost:5432/store`
 - `spring.datasource.username=store`
